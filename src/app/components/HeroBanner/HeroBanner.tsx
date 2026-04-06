@@ -64,7 +64,7 @@ const HeroBanner = () => {
     >
       {/* Dynamic Glow Background */}
       <div className="absolute w-full h-full top-0 left-0">
-        <nav className="p-5 flex items-center justify-between w-full fixed top-0 z-10">
+        <nav className="p-5 flex items-center justify-between w-full">
           <div>
             <Logo />
           </div>

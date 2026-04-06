@@ -6,6 +6,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import HeroBanner from "./components/HeroBanner/HeroBanner";
 import IntroSection from "./components/Intro/IntroSection";
+import BotteSection from "./components/Bottle/BotteSection";
+import SofiCapsules from "./components/SofiCapsules/SofiCapsules";
+import Showcases from "./components/Showcases/Showcases";
+import Footer from "./components/Footer/Footer";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -34,6 +38,9 @@ const page = () => {
     <main id="main-wrapper" className="relative w-full overlow-x-hidden ">
       <HeroBanner />
       <IntroSection />
+      <BotteSection />
+      <SofiCapsules />
+      <Footer />
     </main>
   );
 };

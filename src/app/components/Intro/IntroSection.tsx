@@ -66,7 +66,7 @@ export default function IntroSection() {
       scrollTrigger: {
         trigger: containerRef.current,
         start: "top top",
-        end: "+=400%", // Tăng dải cuộn lên 4 để chứa đủ 4 pha hiệu ứng
+        end: "+=450%",
         pin: true,
         scrub: true,
       },
@@ -76,7 +76,7 @@ export default function IntroSection() {
     tl.to(charRefs.current, {
       opacity: 1,
       stagger: 0.1,
-      duration: 1,
+      duration: 0.5,
       ease: "none",
     });
 
@@ -97,10 +97,10 @@ export default function IntroSection() {
         borderRadius: "500px",
       },
       {
-        width: "100vw",
+        width: "90vw",
         height: "230vh",
         borderRadius: "0px",
-        duration: 2,
+        duration: 3,
         ease: "power2.inOut",
       },
     );
@@ -109,20 +109,19 @@ export default function IntroSection() {
     tl.fromTo(
       bgRef.current,
       { opacity: 0 },
-      { opacity: 1, duration: 1.5, ease: "power2.inOut" },
+      { opacity: 1, duration: 2, ease: "power2.inOut" },
       "<", // Chạy cùng lúc với việc phình to Mask
     );
 
-    // Pha 5: Đợi Mask phình to ra và bật đèn vàng xong xuôi, LÚC NÀY Chai 3D mới được trồi lên mượt mà
+    // Pha 5: Chai 3D trồi lên cực chậm
     tl.fromTo(
       modelWrapperRef.current,
       { y: "100vh" },
       {
         y: "0vh",
-        duration: 2, // Kéo dài ra xíu để thấy độ uyển chuyển
+        duration: 6, // Kéo dài thời lượng trên timeline gấp 5 lần bình thường
         ease: "power2.out",
       },
-      // Đã xoá dấu "<" ở đây để GSAP tự động chạy Nối Tiếp (chờ phình Mask xong mới chạy đoạn này)
     );
 
     // Đồng thời quay chai CÙNG LÚC với Pha 5
@@ -132,11 +131,11 @@ export default function IntroSection() {
         rotationY: 0,
       },
       {
-        rotationY: Math.PI * 4,
-        duration: 2,
+        rotationY: Math.PI * 2,
+        duration: 12,
         ease: "power2.out",
       },
-      "<", // Bắt buộc chạy song song với lệnh đẩy Chai lên ngay phía trên
+      "<",
     );
 
     return () => {
@@ -209,13 +208,13 @@ export default function IntroSection() {
               </Float>
 
               <ContactShadows
-                position={[0, -2.5, 0]}
+                position={[0, -2.2, 0]}
                 opacity={0.5}
                 scale={10}
                 blur={2}
               />
 
-              {/* <OrbitControls enableZoom={false} enablePan={false} /> */}
+              <OrbitControls enableZoom={false} enablePan={false} />
             </Canvas>
           </div>
         </div>
