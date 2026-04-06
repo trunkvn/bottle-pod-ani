@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -10,12 +10,15 @@ import BotteSection from "./components/Bottle/BotteSection";
 import SofiCapsules from "./components/SofiCapsules/SofiCapsules";
 import Showcases from "./components/Showcases/Showcases";
 import Footer from "./components/Footer/Footer";
+import Preloader from "./components/Preloader/Preloader";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 const page = () => {
+  const [loaded, setLoaded] = useState(false);
+
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.4,
@@ -35,13 +38,19 @@ const page = () => {
   }, []);
 
   return (
-    <main id="main-wrapper" className="relative w-full overlow-x-hidden ">
-      <HeroBanner />
-      <IntroSection />
-      <BotteSection />
-      <SofiCapsules />
-      <Footer />
-    </main>
+    <>
+      <Preloader onComplete={() => setLoaded(true)} />
+      <main
+        id="main-wrapper"
+        className={`relative w-full overlow-x-hidden ${!loaded ? "h-screen overflow-hidden" : ""}`}
+      >
+        <HeroBanner isLoaded={loaded} />
+        <IntroSection />
+        <BotteSection />
+        <SofiCapsules />
+        <Footer />
+      </main>
+    </>
   );
 };
 
