@@ -10,7 +10,7 @@ import { Environment, Float, useGLTF, ContactShadows } from "@react-three/drei";
 // Biến lưu trữ góc xoay Y để GSAP quản lý
 const animState = { rotationY: 0 };
 
-function WaterFlaskModel() {
+function WaterFlaskModel({ scale = 1 }: { scale?: number }) {
   const groupRef = useRef<THREE.Group>(null);
 
   // Tải model bình nước rỗng nền
@@ -25,7 +25,7 @@ function WaterFlaskModel() {
 
   return (
     // Bọc nhóm ngoài để giữ độ nghiêng cố định (giống hình mẫu)
-    <group rotation={[0, 0, -0.4]}>
+    <group rotation={[0, 0, -0.4]} scale={scale}>
       <group ref={groupRef}>
         <primitive
           object={scene}
@@ -82,7 +82,28 @@ const BotteSection = () => {
   const finalLineRef = useRef<HTMLDivElement>(null);
   const finalTitleRef = useRef<HTMLHeadingElement>(null);
 
+  // State quản lý scale cho model 3D tuỳ theo thiết bị
+  const [modelScale, setModelScale] = React.useState(1);
+
   useEffect(() => {
+    const handleResize = () => {
+      const width = window.innerWidth;
+      if (width < 450) {
+        setModelScale(0.65); // Rất nhỏ cho điện thoại hẹp
+      } else if (width < 640) {
+        setModelScale(0.75); // Mobile thông thường
+      } else if (width < 768) {
+        setModelScale(0.85); // Tablet nhỏ
+      } else {
+        setModelScale(1); // Desktop
+      }
+    };
+    
+    // Gọi ngay lần đầu
+    handleResize(); 
+    // Theo dõi resize
+    window.addEventListener("resize", handleResize);
+
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.current,
@@ -116,7 +137,7 @@ const BotteSection = () => {
     // 1. Chữ to bản trượt ngang từ trái qua phải khi SCROLL (Tạo delay 0.3 để làn sóng diễn xong mới trượt)
     tl.fromTo(
       textRef.current,
-      { x: "-5vw" },
+      { x: "10vw" },
       { x: "-150vw", ease: "none", duration: 1.2 },
       0.2,
     );
@@ -134,7 +155,7 @@ const BotteSection = () => {
       blackBgRef.current,
       { scale: 0 },
       { scale: 50, duration: 0.8, ease: "power2.inOut" },
-      0.45,
+      0.52,
     );
 
     // 4. Khi rạp đã ngập bóng đêm (Khoảng mốc 1.25), thả chữ Bottle Pod vào
@@ -303,6 +324,7 @@ const BotteSection = () => {
     }
 
     return () => {
+      window.removeEventListener("resize", handleResize);
       ScrollTrigger.getAll().forEach((t) => t.kill());
     };
   }, []);
@@ -363,7 +385,7 @@ const BotteSection = () => {
           {/* Line rút dài từ phải sang trái */}
           <div
             ref={topLeftLineRef}
-            className="w-full md:w-[32vw] lg:w-[35vw] xl:w-[38vw] h-[1px] bg-[#555] relative origin-right scale-x-0"
+            className="w-full md:w-[32vw] hidden md:block lg:w-[35vw] xl:w-[38vw] h-[1px] bg-[#555] relative origin-right scale-x-0"
           >
             <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-1 bg-[#ccc] rounded-full" />
           </div>
@@ -400,7 +422,7 @@ const BotteSection = () => {
           {/* Line rút dài từ trái sang phải */}
           <div
             ref={bottomRightLineRef}
-            className="w-full md:w-[32vw] lg:w-[35vw] xl:w-[38vw] h-[1px] bg-[#555] relative origin-left scale-x-0"
+            className="w-full md:w-[32vw]  hidden md:block lg:w-[35vw] xl:w-[38vw] h-[1px] bg-[#555] relative origin-left scale-x-0"
           >
             <div className="absolute right-0 top-1/2 -translate-y-1/2 w-1 h-1 bg-[#ccc] rounded-full" />
           </div>
@@ -441,7 +463,7 @@ const BotteSection = () => {
           {/* Line rút dài từ phải sang trái */}
           <div
             ref={p2LeftLineRef}
-            className="w-full md:w-[32vw] lg:w-[35vw] xl:w-[38vw] h-[1px] bg-[#555] relative origin-right scale-x-0"
+            className="w-full md:w-[32vw]  hidden md:block lg:w-[35vw] xl:w-[38vw] h-[1px] bg-[#555] relative origin-right scale-x-0"
           >
             <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-1 bg-[#ccc] rounded-full" />
           </div>
@@ -478,7 +500,7 @@ const BotteSection = () => {
           {/* Line rút dài từ trái sang phải */}
           <div
             ref={p2RightLineRef}
-            className="w-full md:w-[32vw] lg:w-[35vw] xl:w-[38vw] h-[1px] bg-[#555] relative origin-left scale-x-0"
+            className="w-full md:w-[32vw]  hidden md:block lg:w-[35vw] xl:w-[38vw] h-[1px] bg-[#555] relative origin-left scale-x-0"
           >
             <div className="absolute right-0 top-1/2 -translate-y-1/2 w-1 h-1 bg-[#ccc] rounded-full" />
           </div>
@@ -512,7 +534,7 @@ const BotteSection = () => {
 
             {/* Làm bình trôi bồng bềnh nhẹ mượt mắt */}
             <Float speed={2} rotationIntensity={0.05} floatIntensity={0.1}>
-              <WaterFlaskModel />
+              <WaterFlaskModel scale={modelScale} />
             </Float>
           </Canvas>
         </div>
